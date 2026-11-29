@@ -498,11 +498,11 @@ def consultar_desempenho_atividades(
         parametros.append(f"%{local_atividade}%")
 
     if data_inicio:
-        query += " AND ma.data_atividade >= %s"
+        query += " AND p.Data_Participacao >= %s"
         parametros.append(data_inicio)
 
     if data_fim:
-        query += " AND ma.data_atividade <= %s"
+        query += " AND p.Data_Participacao <= %s"
         parametros.append(data_fim)
 
     query += " GROUP BY a.cod, a.nome, a.local_atividade, a.periodo"
