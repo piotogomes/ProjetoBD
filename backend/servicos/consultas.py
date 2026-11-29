@@ -329,7 +329,7 @@ def consultar_desempenho_professores(
         db.close()
 
 
-#Domínio 6: Quanto aos coordenadores
+#Domínio 7: Quanto aos coordenadores
 def consultar_desempenho_coordenadores(
     coordenador=None,
     ultimos_meses=None,
@@ -473,18 +473,17 @@ def consultar_desempenho_atividades(
 ):
     query = """
         SELECT a.nome AS nome_atividade,
-               a.local_atividade,
-               a.periodo,
-               COUNT(DISTINCT p.cpf_aluno || '-' || p.Data_Participacao) AS qtd_participacoes,
-               COUNT(DISTINCT am.material) AS qtd_materiais,
-               ROUND((
-                   SELECT AVG(ar.nota_recebida)
-                   FROM avalia_recreador ar
-                   WHERE ar.cod_atividade = a.cod
-               ), 2) AS media_notas_recreadores
+            a.local_atividade,
+            a.periodo,
+            COUNT(DISTINCT p.cpf_aluno || '-' || p.data_participacao) AS qtd_participacoes,
+            COALESCE(STRING_AGG(DISTINCT am.material, ', '), 'Nenhum') AS lista_materiais,
+            ROUND((
+           SELECT AVG(ar.nota_recebida)
+           FROM avalia_recreador ar
+           WHERE ar.cod_atividade = a.cod
+            ), 2) AS media_notas_recreadores
         FROM atividade a
         LEFT JOIN participacao p ON a.cod = p.cod_atividade
-        LEFT JOIN ministra_atividade ma ON a.cod = ma.cod_atividade
         LEFT JOIN atividade_material am ON a.cod = am.cod_atividade
         WHERE 1 = 1
     """
@@ -511,7 +510,7 @@ def consultar_desempenho_atividades(
     colunas_ordenacao = {
         "participacoes": "qtd_participacoes",
         "media_notas_recreadores": "media_notas_recreadores",
-        "materiais": "qtd_materiais"
+        "materiais": "COUNT(DISTINCT am.material)"
     }
     coluna = colunas_ordenacao.get(ordenar_por, "qtd_participacoes")
     direcao = "ASC" if str(ordem).lower() == "asc" else "DESC"

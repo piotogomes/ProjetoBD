@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <script src="{{ url_for('static', filename='assets/js/consultas.js') }}" defer></script>
     <script src="{{ url_for('static', filename='pages/atividades_aulas/script.js') }}" defer></script>
 </head>
+
 <body>
     {% include "components/header/header.html" %}
 
@@ -24,7 +26,8 @@
         </div>
 
         <div class="domain-tabs" role="tablist">
-            <button type="button" class="tab-btn active" data-tab="atividades">1. Desempenho e Logística das Atividades</button>
+            <button type="button" class="tab-btn active" data-tab="atividades">1. Desempenho e Logística das
+                Atividades</button>
             <button type="button" class="tab-btn" data-tab="disciplinas">2. Disciplinas e Oferecimentos</button>
         </div>
 
@@ -35,26 +38,27 @@
                     <h2>Desempenho e Logística das Atividades</h2>
                 </div>
                 <p class="card-description">
-                    Consulte participações de alunos, quantidade de materiais exigidos, locais, períodos e avaliação média dos recreadores.
+                    Consulte participações de alunos, quantidade de materiais exigidos, locais, períodos e avaliação
+                    média dos recreadores.
                 </p>
 
                 <div class="presets-box">
                     <span class="presets-label">Perguntas rápidas</span>
                     <div class="presets-list">
                         <button type="button" class="preset-chip preset-atividades"
-                                data-preset='{"ultimos_meses":"6","ordenar_por":"participacoes","ordem":"desc","limite":"5"}'>
+                            data-preset='{"ultimos_meses":"6","ordenar_por":"participacoes","ordem":"desc","limite":"5"}'>
                             Top 5 com mais participações (últimos 6 meses)
                         </button>
                         <button type="button" class="preset-chip preset-atividades"
-                                data-preset='{"ordenar_por":"media_notas_recreadores","ordem":"desc","limite":"5"}'>
+                            data-preset='{"ordenar_por":"media_notas_recreadores","ordem":"desc","limite":"5"}'>
                             Top 5 com maiores médias dos recreadores
                         </button>
                         <button type="button" class="preset-chip preset-atividades"
-                                data-preset='{"ordenar_por":"materiais","ordem":"desc","limite":"5"}'>
+                            data-preset='{"ordenar_por":"materiais","ordem":"desc","limite":"5"}'>
                             Top 5 que exigem mais materiais
                         </button>
                         <button type="button" class="preset-chip preset-atividades"
-                                data-preset='{"local_atividade":"Biblioteca","data_inicio":"2026-01-01","data_fim":"2026-12-31"}'>
+                            data-preset='{"local_atividade":"Biblioteca","data_inicio":"2026-01-01","data_fim":"2026-12-31"}'>
                             Atividades na Biblioteca em 2026
                         </button>
                     </div>
@@ -64,7 +68,8 @@
                     <div class="filters-grid">
                         <div class="field">
                             <label for="atv-ultimos-meses">Últimos meses</label>
-                            <input type="number" id="atv-ultimos-meses" name="ultimos_meses" min="1" step="1" list="opcoes-ultimos-meses" placeholder="Todo o período (ex: 6)">
+                            <input type="number" id="atv-ultimos-meses" name="ultimos_meses" min="1" step="1"
+                                list="opcoes-ultimos-meses" placeholder="Todo o período (ex: 6)">
                             <datalist id="opcoes-ultimos-meses">
                                 <option value="1" label="Último mês"></option>
                                 <option value="3" label="Últimos 3 meses"></option>
@@ -72,11 +77,13 @@
                                 <option value="12" label="Últimos 12 meses"></option>
                                 <option value="24" label="Últimos 24 meses"></option>
                             </datalist>
-                            <span class="field-hint">Filtra participações nos últimos X meses (ou use datas abaixo).</span>
+                            <span class="field-hint">Filtra participações nos últimos X meses (ou use datas
+                                abaixo).</span>
                         </div>
                         <div class="field">
                             <label for="atv-local">Local da atividade</label>
-                            <input type="text" id="atv-local" name="local_atividade" list="lista-locais" placeholder="Ex: Biblioteca">
+                            <input type="text" id="atv-local" name="local_atividade" list="lista-locais"
+                                placeholder="Ex: Biblioteca">
                             <datalist id="lista-locais">
                                 <option value="Quadra Poliesportiva"></option>
                                 <option value="Sala de Artes"></option>
@@ -142,26 +149,27 @@
                     <h2>Disciplinas e Oferecimentos (Aulas)</h2>
                 </div>
                 <p class="card-description">
-                    Acompanhe oferecimentos por período e professor responsável, quantidade de matriculados, média geral e alunos abaixo da média.
+                    Acompanhe oferecimentos por período e professor responsável, quantidade de matriculados, média geral
+                    e alunos abaixo da média.
                 </p>
 
                 <div class="presets-box">
                     <span class="presets-label">Perguntas rápidas</span>
                     <div class="presets-list">
                         <button type="button" class="preset-chip preset-disciplinas"
-                                data-preset='{"ordenar_por":"media_notas","ordem":"desc","limite":"5"}'>
+                            data-preset='{"ordenar_por":"media_notas","ordem":"desc","limite":"5"}'>
                             5 disciplinas com maiores médias
                         </button>
                         <button type="button" class="preset-chip preset-disciplinas"
-                                data-preset='{"ordenar_por":"matriculados","ordem":"desc","limite":"5"}'>
+                            data-preset='{"ordenar_por":"matriculados","ordem":"desc","limite":"5"}'>
                             5 disciplinas com mais matriculados
                         </button>
                         <button type="button" class="preset-chip preset-disciplinas"
-                                data-preset='{"ordenar_por":"abaixo_media","ordem":"desc","limite":"5"}'>
+                            data-preset='{"ordenar_por":"abaixo_media","ordem":"desc","limite":"5"}'>
                             Mais alunos abaixo da média
                         </button>
                         <button type="button" class="preset-chip preset-disciplinas"
-                                data-preset='{"data_inicio":"2026-01-01","data_fim":"2026-12-31","ordenar_por":"data_inicio","ordem":"desc"}'>
+                            data-preset='{"data_inicio":"2026-01-01","data_fim":"2026-12-31","ordenar_por":"data_inicio","ordem":"desc"}'>
                             Oferecimentos em 2026
                         </button>
                     </div>
@@ -179,7 +187,8 @@
                         </div>
                         <div class="field">
                             <label for="dis-professor">Professor responsável</label>
-                            <input type="text" id="dis-professor" name="professor" placeholder="Nome ou trecho (ex: Marina)">
+                            <input type="text" id="dis-professor" name="professor"
+                                placeholder="Nome ou trecho (ex: Marina)">
                         </div>
                         <div class="field">
                             <label for="dis-ordenar-por">Ordenar por</label>
@@ -220,4 +229,5 @@
         </section>
     </main>
 </body>
+
 </html>
