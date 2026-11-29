@@ -14,6 +14,15 @@
                 Início
             </a>
 
+            {% if session.get("perfil") == "COORDENADOR" %}
+                <a href="{{ url_for('alunos') }}"
+                   class="nav-link {% if active_page == 'alunos' %}active{% endif %}">
+                    Alunos
+                </a>
+
+                <span class="nav-sep" aria-hidden="true"></span>
+            {% endif %}
+
             <a href="{{ url_for('evolucao_aluno') }}"
                class="nav-link {% if active_page == 'evolucao_aluno' %}active{% endif %}">
                 Evolução do Aluno
@@ -23,13 +32,6 @@
                class="nav-link {% if active_page == 'atividades_aulas' %}active{% endif %}">
                 Atividades e Aulas
             </a>
-
-            {% if session.get("perfil") == "COORDENADOR" %}
-                <a href="{{ url_for('alunos') }}"
-                   class="nav-link {% if active_page == 'alunos' %}active{% endif %}">
-                    Alunos
-                </a>
-            {% endif %}
 
             {% if session.get("perfil") == "COORDENADOR" %}
                 <a href="{{ url_for('funcionarios') }}"

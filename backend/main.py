@@ -19,9 +19,8 @@ from rotas.consultas import (
 )
 
 from rotas.alunos import (
-    alunos_bp,
+    alunos_bp
 )
-
 
 frontend_path = os.path.abspath(
     os.path.join(
@@ -120,8 +119,6 @@ def educacao_financeira():
         active_page="educacao_financeira"
     )
 
-
-# ALUNOS: LISTA E PERFIL (Somente Coordenador)
 @app.route("/alunos")
 @perfil_required("COORDENADOR")
 def alunos():
@@ -142,7 +139,6 @@ def perfil_aluno(cpf):
         cpf_aluno=cpf
     )
 
-
 # Rotas legadas redirecionam para Atividades e Aulas
 @app.route("/disciplinas")
 @perfil_required("COORDENADOR", "PROFESSOR")
@@ -156,6 +152,8 @@ def disciplinas():
 def atividades():
 
     return redirect(url_for("atividades_aulas"))
+
+
 
 
 if __name__ == "__main__":
