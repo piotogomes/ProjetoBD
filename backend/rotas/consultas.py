@@ -12,6 +12,7 @@ from servicos.consultas import (
     consultar_disciplinas_oferecimentos,
     consultar_rendimento_individual,
     consultar_distribuicao_moedas,
+    consultar_desempenho_coordenadores
 )
 
 consultas_bp = Blueprint("consultas", __name__, url_prefix="/api/consultas")
@@ -99,7 +100,19 @@ def rota_professores():
     return jsonify({"total": len(dados), "dados": dados}), 200
 
 
-# Domínio 7: Quanto à carga de trabalho
+# Domínio 7: Quanto aos coordenadores
+@consultas_bp.route("/coordenadores", methods=["GET"])
+def rota_coordenadores():
+    dados = consultar_desempenho_coordenadores(
+        coordenador=request.args.get("coordenador"),
+        ultimos_meses=request.args.get("ultimos_meses", type=int),
+        ordenar_por=request.args.get("ordenar_por", default="qtd_contatos"),
+        ordem=request.args.get("ordem", default="desc"),
+        limite=request.args.get("limite", type=int),
+    )
+    return jsonify({"total": len(dados), "dados": dados}), 200
+
+# Domínio 8: Quanto à carga de trabalho
 @consultas_bp.route("/carga-trabalho", methods=["GET"])
 def rota_carga_trabalho():
     dados = consultar_carga_trabalho(
@@ -113,7 +126,7 @@ def rota_carga_trabalho():
 
 
 #Requisito funcional 3: Atividades e aulas
-# Domínio 8: Desempenho e logística das atividades
+# Domínio 9: Desempenho e logística das atividades
 @consultas_bp.route("/atividades", methods=["GET"])
 def rota_atividades():
     dados = consultar_desempenho_atividades(
@@ -128,7 +141,7 @@ def rota_atividades():
     return jsonify({"total": len(dados), "dados": dados}), 200
 
 
-# Domínio 9: Quanto às aulas (Disciplinas e Oferecimentos)
+# Domínio 10: Quanto às aulas (Disciplinas e Oferecimentos)
 @consultas_bp.route("/disciplinas", methods=["GET"])
 def rota_disciplinas():
     dados = consultar_disciplinas_oferecimentos(
@@ -143,7 +156,7 @@ def rota_disciplinas():
 
 
 #Requisito funcional 4: Educação financeira
-# Domínio 10: Rendimento individual
+# Domínio 11: Rendimento individual
 @consultas_bp.route("/rendimento-individual", methods=["GET"])
 def rota_rendimento_individual():
     dados = consultar_rendimento_individual(
@@ -158,7 +171,7 @@ def rota_rendimento_individual():
     return jsonify({"total": len(dados), "dados": dados}), 200
 
 
-# Domínio 11: Distribuição de moedas no projeto
+# Domínio 12: Distribuição de moedas no projeto
 @consultas_bp.route("/distribuicao-moedas", methods=["GET"])
 def rota_distribuicao_moedas():
     dados = consultar_distribuicao_moedas(

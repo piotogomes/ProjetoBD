@@ -24,14 +24,7 @@ def consultar_engajamento_moedas(
     parametros = []
 
     if ultimos_meses is not None:
-        query += """
-            AND EXISTS (
-                SELECT 1
-                FROM ministra_atividade ma
-                WHERE ma.cod_atividade = p.cod_atividade
-                  AND ma.data_atividade >= CURRENT_DATE - (%s * INTERVAL '1 month')
-            )
-        """
+        query += " AND p.Data_Participacao >= CURRENT_DATE - (%s * INTERVAL '1 month')"
         parametros.append(int(ultimos_meses))
 
     if tipo_impacto in ("maior", "menor") and top_atividades is not None:
@@ -134,7 +127,8 @@ def consultar_necessidades_contatos(ordenar_por="contatos", limite=None):
     query = """
         SELECT al.nome AS nome_aluno,
                COUNT(DISTINCT c.cpf_coordenador || '-' || c.cpf_responsavel || '-' || c.motivo) AS qtd_contatos,
-               COUNT(DISTINCT an.cuidado_especial) AS qtd_necessidades
+               COALESCE(STRING_AGG(DISTINCT c.motivo, ', '), 'Nenhum') AS lista_motivos,
+               COALESCE(STRING_AGG(DISTINCT an.cuidado_especial, ', '), 'Nenhuma') AS lista_necessidades
         FROM aluno al
         LEFT JOIN possui_resp_aluno pra ON al.cpf = pra.cpf_aluno
         LEFT JOIN contato c ON pra.cpf_responsavel = c.cpf_responsavel
@@ -144,8 +138,10 @@ def consultar_necessidades_contatos(ordenar_por="contatos", limite=None):
     """
     parametros = []
 
-    coluna = "qtd_necessidades" if ordenar_por == "necessidades" else "qtd_contatos"
-    query += f" ORDER BY {coluna} DESC"
+    if ordenar_por == "necessidades":
+        query += " ORDER BY COUNT(DISTINCT an.cuidado_especial) DESC, qtd_contatos DESC"
+    else:
+        query += " ORDER BY qtd_contatos DESC, COUNT(DISTINCT an.cuidado_especial) DESC"
 
     if limite is not None:
         query += " LIMIT %s"
@@ -333,24 +329,95 @@ def consultar_desempenho_professores(
         db.close()
 
 
-#Domínio 7: Quanto à carga de trabalho
+#Domínio 6: Quanto aos coordenadores
+def consultar_desempenho_coordenadores(
+    coordenador=None,
+    ultimos_meses=None,
+    ordenar_por="qtd_contatos", # "qtd_contatos", "media_professores", "media_recreadores", "total_avaliacoes"
+    ordem="desc",
+    limite=None
+):
+    filtro_data_prof = ""
+    filtro_data_rec = ""
+    parametros = []
+
+    if ultimos_meses is not None:
+        filtro_data_prof = " AND ap.data_avaliacao >= CURRENT_DATE - (%s * INTERVAL '1 month')"
+        filtro_data_rec = " AND ar.data_avaliacao >= CURRENT_DATE - (%s * INTERVAL '1 month')"
+        meses = int(ultimos_meses)
+        # Os parâmetros entram na mesma ordem em que os %s aparecem no SELECT
+        parametros.extend([meses, meses, meses, meses])
+
+    query = f"""
+        SELECT f.nome AS nome_coordenador,
+               ROUND((
+                   SELECT AVG(ap.nota_recebida)
+                   FROM avalia_professor ap
+                   WHERE ap.cpf_coordenador = c.cpf_funcionario
+                   {filtro_data_prof}
+               ), 2) AS media_notas_professores,
+               ROUND((
+                   SELECT AVG(ar.nota_recebida)
+                   FROM avalia_recreador ar
+                   WHERE ar.cpf_coordenador = c.cpf_funcionario
+                   {filtro_data_rec}
+               ), 2) AS media_notas_recreadores,
+               (
+                   (SELECT COUNT(*) FROM avalia_professor ap WHERE ap.cpf_coordenador = c.cpf_funcionario {filtro_data_prof})
+                   +
+                   (SELECT COUNT(*) FROM avalia_recreador ar WHERE ar.cpf_coordenador = c.cpf_funcionario {filtro_data_rec})
+               ) AS total_avaliacoes,
+               (
+                   SELECT COUNT(*)
+                   FROM contato ct
+                   WHERE ct.cpf_coordenador = c.cpf_funcionario
+               ) AS qtd_contatos
+        FROM funcionario f
+        JOIN coordenador c ON f.cpf = c.cpf_funcionario
+        WHERE 1 = 1
+    """
+
+    if coordenador:
+        query += " AND f.nome ILIKE %s"
+        parametros.append(f"%{coordenador}%")
+
+    colunas_ordenacao = {
+        "qtd_contatos": "qtd_contatos",
+        "media_professores": "media_notas_professores",
+        "media_recreadores": "media_notas_recreadores",
+        "total_avaliacoes": "total_avaliacoes"
+    }
+    coluna = colunas_ordenacao.get(ordenar_por, "qtd_contatos")
+    direcao = "ASC" if str(ordem).lower() == "asc" else "DESC"
+    query += f" ORDER BY {coluna} {direcao} NULLS LAST"
+
+    if limite is not None:
+        query += " LIMIT %s"
+        parametros.append(int(limite))
+
+    db = DatabaseManager()
+    try:
+        return db.execute_select_all(query, tuple(parametros))
+    finally:
+        db.close()
+
+
+#Domínio 8: Quanto à carga de trabalho
 def consultar_carga_trabalho(
     ultimos_meses=None,
-    perfil=None, # "recreador", "professor", "coordenador"
-    ordenar_por="atividades", # "atividades", "oferecimentos", "contatos", "disponibilidade_alocacao"
+    perfil=None, # "recreador" ou "professor"
+    ordenar_por="atividades", # "atividades", "oferecimentos", "disponibilidade_alocacao"
     ordem="desc",
     limite=None
 ):
     query = """
         SELECT f.nome AS nome_funcionario,
-               COUNT(DISTINCT ma.cod_atividade || '-' || ma.data_atividade || '-' || ma.horario) AS qtd_atividades,
+               COUNT(DISTINCT ma.cod_atividade || '-' || ma.data_atividade) AS qtd_atividades,
                COUNT(DISTINCT mo.cod_disciplina || '-' || mo.data_inicio || '-' || mo.data_fim) AS qtd_oferecimentos,
-               COUNT(DISTINCT c.cpf_responsavel || '-' || c.motivo) AS qtd_contatos,
-               COUNT(DISTINCT fd.disponibilidade) AS qtd_disponibilidades
+               COALESCE(STRING_AGG(DISTINCT fd.disponibilidade, ', '), 'Nenhuma') AS disponibilidades
         FROM funcionario f
         LEFT JOIN ministra_atividade ma ON f.cpf = ma.cpf_recreador
         LEFT JOIN ministra_oferecimento mo ON f.cpf = mo.cpf_professor
-        LEFT JOIN contato c ON f.cpf = c.cpf_coordenador
         LEFT JOIN funcionario_disponibilidade fd ON f.cpf = fd.cpf_funcionario
         WHERE 1 = 1
     """
@@ -364,22 +431,19 @@ def consultar_carga_trabalho(
         query += " AND ma.cpf_recreador IS NOT NULL"
     elif perfil == "professor":
         query += " AND mo.cpf_professor IS NOT NULL"
-    elif perfil == "coordenador":
-        query += " AND c.cpf_coordenador IS NOT NULL"
 
     query += " GROUP BY f.cpf, f.nome"
 
     if ordenar_por == "disponibilidade_alocacao":
         query += """
-            ORDER BY qtd_disponibilidades DESC,
-                     (COUNT(DISTINCT ma.cod_atividade || '-' || ma.data_atividade || '-' || ma.horario)
+            ORDER BY COUNT(DISTINCT fd.disponibilidade) DESC,
+                     (COUNT(DISTINCT ma.cod_atividade || '-' || ma.data_atividade)
                     + COUNT(DISTINCT mo.cod_disciplina || '-' || mo.data_inicio || '-' || mo.data_fim)) ASC
         """
     else:
         colunas_ordenacao = {
             "atividades": "qtd_atividades",
-            "oferecimentos": "qtd_oferecimentos",
-            "contatos": "qtd_contatos"
+            "oferecimentos": "qtd_oferecimentos"
         }
         coluna = colunas_ordenacao.get(ordenar_por, "qtd_atividades")
         direcao = "ASC" if str(ordem).lower() == "asc" else "DESC"
@@ -397,7 +461,7 @@ def consultar_carga_trabalho(
 
 
 #Requisito funcional 3: Consultas sobre atividades e aulas
-#Domínio 8: Desempenho e logística das atividades
+#Domínio 9: Desempenho e logística das atividades
 def consultar_desempenho_atividades(
     ultimos_meses=None,
     local_atividade=None,
@@ -411,7 +475,7 @@ def consultar_desempenho_atividades(
         SELECT a.nome AS nome_atividade,
                a.local_atividade,
                a.periodo,
-               COUNT(DISTINCT p.cpf_aluno) AS qtd_participacoes,
+               COUNT(DISTINCT p.cpf_aluno || '-' || p.Data_Participacao) AS qtd_participacoes,
                COUNT(DISTINCT am.material) AS qtd_materiais,
                ROUND((
                    SELECT AVG(ar.nota_recebida)
@@ -427,7 +491,7 @@ def consultar_desempenho_atividades(
     parametros = []
 
     if ultimos_meses is not None:
-        query += " AND ma.data_atividade >= CURRENT_DATE - (%s * INTERVAL '1 month')"
+        query += " AND p.Data_Participacao >= CURRENT_DATE - (%s * INTERVAL '1 month')"
         parametros.append(int(ultimos_meses))
 
     if local_atividade:
@@ -464,7 +528,7 @@ def consultar_desempenho_atividades(
         db.close()
 
 
-#Domínio 9: Quanto às aulas (Disciplinas e Oferecimentos)
+#Domínio 10: Quanto às aulas (Disciplinas e Oferecimentos)
 def consultar_disciplinas_oferecimentos(
     data_inicio=None,
     data_fim=None,
@@ -542,7 +606,7 @@ def consultar_disciplinas_oferecimentos(
 
 
 #Requisito funcional 4: Educação financeira
-#Domínio 10: Rendimento individual
+#Domínio 11: Rendimento individual
 def consultar_rendimento_individual(
     aluno=None,
     ultimos_meses=None,
@@ -560,7 +624,6 @@ def consultar_rendimento_individual(
         FROM aluno al
         JOIN participacao p ON al.cpf = p.cpf_aluno
         JOIN atividade a ON p.cod_atividade = a.cod
-        JOIN ministra_atividade ma ON a.cod = ma.cod_atividade
         WHERE 1 = 1
     """
     parametros = []
@@ -570,15 +633,15 @@ def consultar_rendimento_individual(
         parametros.append(f"%{aluno}%")
 
     if ultimos_meses is not None:
-        query += " AND ma.data_atividade >= CURRENT_DATE - (%s * INTERVAL '1 month')"
+        query += " AND p.Data_Participacao >= CURRENT_DATE - (%s * INTERVAL '1 month')"
         parametros.append(int(ultimos_meses))
 
     if data_inicio:
-        query += " AND ma.data_atividade >= %s"
+        query += " AND p.Data_Participacao >= %s"
         parametros.append(data_inicio)
 
     if data_fim:
-        query += " AND ma.data_atividade <= %s"
+        query += " AND p.Data_Participacao <= %s"
         parametros.append(data_fim)
 
     query += " GROUP BY al.cpf, al.nome, a.cod, a.nome"
@@ -602,7 +665,7 @@ def consultar_rendimento_individual(
         db.close()
 
 
-#Domínio 11: Distribuição de moedas no projeto
+#Domínio 12: Distribuição de moedas no projeto
 def consultar_distribuicao_moedas(
     ultimos_meses=None,
     data_inicio=None,
@@ -619,21 +682,20 @@ def consultar_distribuicao_moedas(
         FROM participacao p
         JOIN atividade a ON p.cod_atividade = a.cod
         JOIN aluno al ON p.cpf_aluno = al.cpf
-        JOIN ministra_atividade ma ON a.cod = ma.cod_atividade
         WHERE 1 = 1
     """
     parametros = []
 
     if ultimos_meses is not None:
-        query += " AND ma.data_atividade >= CURRENT_DATE - (%s * INTERVAL '1 month')"
+        query += " AND p.Data_Participacao >= CURRENT_DATE - (%s * INTERVAL '1 month')"
         parametros.append(int(ultimos_meses))
 
     if data_inicio:
-        query += " AND ma.data_atividade >= %s"
+        query += " AND p.Data_Participacao >= %s"
         parametros.append(data_inicio)
 
     if data_fim:
-        query += " AND ma.data_atividade <= %s"
+        query += " AND p.Data_Participacao <= %s"
         parametros.append(data_fim)
 
     query += " GROUP BY a.cod, a.nome, al.escolaridade"
