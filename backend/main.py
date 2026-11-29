@@ -18,6 +18,9 @@ from rotas.consultas import (
     consultas_bp,
 )
 
+from rotas.alunos import (
+    alunos_bp
+)
 
 frontend_path = os.path.abspath(
     os.path.join(
@@ -54,6 +57,7 @@ csrf = CSRFProtect(app)
 app.register_blueprint(auth_bp)
 app.register_blueprint(cadastro_bp)
 app.register_blueprint(consultas_bp)
+app.register_blueprint(alunos_bp)
 
 
 
@@ -115,6 +119,25 @@ def educacao_financeira():
         active_page="educacao_financeira"
     )
 
+@app.route("/alunos")
+@perfil_required("COORDENADOR")
+def alunos():
+
+    return render_template(
+        "pages/alunos/alunos.html",
+        active_page="alunos"
+    )
+
+
+@app.route("/alunos/<cpf>")
+@perfil_required("COORDENADOR")
+def perfil_aluno(cpf):
+
+    return render_template(
+        "pages/perfil_aluno/perfil_aluno.html",
+        active_page="alunos",
+        cpf_aluno=cpf
+    )
 
 # Rotas legadas redirecionam para Atividades e Aulas
 @app.route("/disciplinas")
@@ -129,6 +152,8 @@ def disciplinas():
 def atividades():
 
     return redirect(url_for("atividades_aulas"))
+
+
 
 
 if __name__ == "__main__":

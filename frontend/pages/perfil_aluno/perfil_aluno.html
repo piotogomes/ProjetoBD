@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Aluno - Projeto Girassol</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='components/header/header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/styles/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='pages/alunos/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='pages/perfil_aluno/style.css') }}">
+    <script src="{{ url_for('static', filename='assets/js/consultas.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='pages/perfil_aluno/script.js') }}" defer></script>
+</head>
+<body>
+    {% include "components/header/header.html" %}
+
+    <main class="page-container" id="perfil-root" data-cpf="{{ cpf_aluno }}">
+        <a href="{{ url_for('alunos') }}" class="back-link">← Voltar para a lista de alunos</a>
+
+        <div id="perfil-conteudo">
+            <div class="card"><div class="state-box">Carregando perfil...</div></div>
+        </div>
+    </main>
+</body>
+</html>

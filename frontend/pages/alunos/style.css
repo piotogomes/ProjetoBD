@@ -1,0 +1,54 @@
+/* Lista de alunos */
+.row-link {
+    cursor: pointer;
+}
+
+.row-link:focus {
+    outline: 2px solid #eab308;
+    outline-offset: -2px;
+}
+
+.aluno-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.aluno-cell strong {
+    display: block;
+    font-weight: 700;
+}
+
+.aluno-cell small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fef3c7;
+    color: #92400e;
+    border: 2px solid #eab308;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex: none;
+}
+
+.cta-cell {
+    color: var(--primary-strong);
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.row-link:hover .cta-cell {
+    text-decoration: underline;
+}

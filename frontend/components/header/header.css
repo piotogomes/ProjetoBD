@@ -118,6 +118,15 @@
     color: #b45309;
 }
 
+.nav-sep {
+    display: inline-block;
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 4px;
+    align-self: center;
+}
+
 .logout-form {
     margin: 0;
 }

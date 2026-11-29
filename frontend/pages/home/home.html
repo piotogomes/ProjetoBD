@@ -24,79 +24,108 @@
             </div>
         </section>
 
-        <section class="modules-grid" aria-label="Módulos disponíveis">
-            <a href="{{ url_for('evolucao_aluno') }}" class="module-card">
-                <div class="module-icon">🎓</div>
-                <div class="module-body">
-                    <h2>Evolução do Aluno</h2>
-                    <p>
-                        Acompanhe engajamento e moedas Girassol, desempenho pedagógico nas disciplinas,
-                        necessidades especiais, contatos com responsáveis e interesses em atividades.
-                    </p>
-                    <ul class="module-tags">
-                        <li>Engajamento e Moedas</li>
-                        <li>Desempenho Pedagógico</li>
-                        <li>Necessidades e Contatos</li>
-                        <li>Interesses</li>
-                    </ul>
-                </div>
-                <span class="module-cta">Acessar consultas →</span>
-            </a>
-
-            <a href="{{ url_for('atividades_aulas') }}" class="module-card">
-                <div class="module-icon">🎨</div>
-                <div class="module-body">
-                    <h2>Atividades e Aulas</h2>
-                    <p>
-                        Analise o desempenho e a logística das atividades recreativas (participações, materiais e locais),
-                        além das disciplinas, oferecimentos e notas médias.
-                    </p>
-                    <ul class="module-tags">
-                        <li>Logística de Atividades</li>
-                        <li>Disciplinas e Oferecimentos</li>
-                    </ul>
-                </div>
-                <span class="module-cta">Acessar consultas →</span>
-            </a>
-
-            {% if session.get("perfil") == "COORDENADOR" %}
-                <a href="{{ url_for('funcionarios') }}" class="module-card">
-                    <div class="module-icon">👥</div>
+        <section class="modules-section" aria-label="Consultas">
+            <h2 class="section-label">Consultas</h2>
+            <div class="modules-grid">
+                <a href="{{ url_for('evolucao_aluno') }}" class="module-card">
+                    <div class="module-icon">🎓</div>
                     <div class="module-body">
-                        <h2>Desempenho de Funcionários</h2>
+                        <h2>Evolução do Aluno</h2>
                         <p>
-                            Avalie o desempenho de recreadores e professores, notas atribuídas pela coordenação,
-                            média dos alunos e carga de trabalho da equipe.
+                            Acompanhe engajamento e moedas Girassol, desempenho pedagógico nas disciplinas,
+                            necessidades especiais, contatos com responsáveis e interesses em atividades.
                         </p>
                         <ul class="module-tags">
-                            <li>Recreadores</li>
-                            <li>Professores</li>
-                            <li>Coordenadores</li>
-                            <li>Carga de Trabalho</li>
+                            <li>Engajamento e Moedas</li>
+                            <li>Desempenho Pedagógico</li>
+                            <li>Necessidades e Contatos</li>
+                            <li>Interesses</li>
                         </ul>
                     </div>
                     <span class="module-cta">Acessar consultas →</span>
                 </a>
-            {% endif %}
 
-            {% if session.get("perfil") in ("COORDENADOR", "RECREADOR") %}
-                <a href="{{ url_for('educacao_financeira') }}" class="module-card">
-                    <div class="module-icon">🌻</div>
+                <a href="{{ url_for('atividades_aulas') }}" class="module-card">
+                    <div class="module-icon">🎨</div>
                     <div class="module-body">
-                        <h2>Educação Financeira</h2>
+                        <h2>Atividades e Aulas</h2>
                         <p>
-                            Consulte o rendimento individual de moedas Girassol por aluno e a distribuição
-                            geral de moedas no projeto por atividade e escolaridade.
+                            Analise o desempenho e a logística das atividades recreativas (participações, materiais e locais),
+                            além das disciplinas, oferecimentos e notas médias.
                         </p>
                         <ul class="module-tags">
-                            <li>Rendimento Individual</li>
-                            <li>Distribuição de Moedas</li>
+                            <li>Logística de Atividades</li>
+                            <li>Disciplinas e Oferecimentos</li>
                         </ul>
                     </div>
                     <span class="module-cta">Acessar consultas →</span>
                 </a>
-            {% endif %}
+
+                {% if session.get("perfil") == "COORDENADOR" %}
+                    <a href="{{ url_for('funcionarios') }}" class="module-card">
+                        <div class="module-icon">👥</div>
+                        <div class="module-body">
+                            <h2>Desempenho de Funcionários</h2>
+                            <p>
+                                Avalie o desempenho de recreadores e professores, notas atribuídas pela coordenação,
+                                média dos alunos e carga de trabalho da equipe.
+                            </p>
+                            <ul class="module-tags">
+                                <li>Recreadores</li>
+                                <li>Professores</li>
+                                <li>Coordenadores</li>
+                                <li>Carga de Trabalho</li>
+                            </ul>
+                        </div>
+                        <span class="module-cta">Acessar consultas →</span>
+                    </a>
+                {% endif %}
+
+                {% if session.get("perfil") in ("COORDENADOR", "RECREADOR") %}
+                    <a href="{{ url_for('educacao_financeira') }}" class="module-card">
+                        <div class="module-icon">🌻</div>
+                        <div class="module-body">
+                            <h2>Educação Financeira</h2>
+                            <p>
+                                Consulte o rendimento individual de moedas Girassol por aluno e a distribuição
+                                geral de moedas no projeto por atividade e escolaridade.
+                            </p>
+                            <ul class="module-tags">
+                                <li>Rendimento Individual</li>
+                                <li>Distribuição de Moedas</li>
+                            </ul>
+                        </div>
+                        <span class="module-cta">Acessar consultas →</span>
+                    </a>
+                {% endif %}
+            </div>
         </section>
+
+        {% if session.get("perfil") == "COORDENADOR" %}
+        <section class="modules-section" aria-label="Gestão">
+            <h2 class="section-label">Gestão</h2>
+            <div class="modules-grid">
+                <a href="{{ url_for('alunos') }}" class="module-card">
+                    <div class="module-icon">🧑‍🎓</div>
+                    <div class="module-body">
+                        <h2>Alunos</h2>
+                        <p>
+                            Visualize e pesquise a lista completa de alunos do projeto.
+                            Acesse o perfil individual com histórico de participações, notas,
+                            girassóis e responsáveis.
+                        </p>
+                        <ul class="module-tags">
+                            <li>Lista de Alunos</li>
+                            <li>Perfil Individual</li>
+                            <li>Histórico de Participações</li>
+                            <li>Responsáveis</li>
+                        </ul>
+                    </div>
+                    <span class="module-cta">Acessar lista →</span>
+                </a>
+            </div>
+        </section>
+        {% endif %}
     </main>
 </body>
 </html>
