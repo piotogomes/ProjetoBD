@@ -18,6 +18,10 @@ from rotas.consultas import (
     consultas_bp,
 )
 
+from rotas.alunos import (
+    alunos_bp,
+)
+
 
 frontend_path = os.path.abspath(
     os.path.join(
@@ -54,6 +58,7 @@ csrf = CSRFProtect(app)
 app.register_blueprint(auth_bp)
 app.register_blueprint(cadastro_bp)
 app.register_blueprint(consultas_bp)
+app.register_blueprint(alunos_bp)
 
 
 
@@ -113,6 +118,28 @@ def educacao_financeira():
     return render_template(
         "pages/educacao_financeira/educacao_financeira.html",
         active_page="educacao_financeira"
+    )
+
+
+# ALUNOS: LISTA E PERFIL (Somente Coordenador)
+@app.route("/alunos")
+@perfil_required("COORDENADOR")
+def alunos():
+
+    return render_template(
+        "pages/alunos/alunos.html",
+        active_page="alunos"
+    )
+
+
+@app.route("/alunos/<cpf>")
+@perfil_required("COORDENADOR")
+def perfil_aluno(cpf):
+
+    return render_template(
+        "pages/perfil_aluno/perfil_aluno.html",
+        active_page="alunos",
+        cpf_aluno=cpf
     )
 
 

@@ -60,6 +60,24 @@
             </a>
 
             {% if session.get("perfil") == "COORDENADOR" %}
+                <a href="{{ url_for('alunos') }}" class="module-card">
+                    <div class="module-icon">🧒</div>
+                    <div class="module-body">
+                        <h2>Alunos</h2>
+                        <p>
+                            Veja a lista de alunos do projeto e abra o perfil completo de cada um:
+                            responsáveis, cuidados especiais, notas, atividades e moedas Girassol.
+                        </p>
+                        <ul class="module-tags">
+                            <li>Lista de Alunos</li>
+                            <li>Perfil Individual</li>
+                        </ul>
+                    </div>
+                    <span class="module-cta">Ver alunos →</span>
+                </a>
+            {% endif %}
+
+            {% if session.get("perfil") == "COORDENADOR" %}
                 <a href="{{ url_for('funcionarios') }}" class="module-card">
                     <div class="module-icon">👥</div>
                     <div class="module-body">

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alunos - Projeto Girassol</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='components/header/header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/styles/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='pages/alunos/style.css') }}">
+    <script src="{{ url_for('static', filename='assets/js/consultas.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='pages/alunos/script.js') }}" defer></script>
+</head>
+<body>
+    {% include "components/header/header.html" %}
+
+    <main class="page-container">
+        <div class="page-header">
+            <div>
+                <h1>Alunos</h1>
+                <p class="page-subtitle">
+                    Lista de alunos do projeto. Clique em um aluno para abrir o perfil completo.
+                </p>
+            </div>
+            <span class="access-pill">Acesso exclusivo: Coordenadores</span>
+        </div>
+
+        <div class="card">
+            <form id="form-alunos">
+                <div class="filters-grid">
+                    <div class="field">
+                        <label for="alunos-busca">Buscar por nome ou CPF</label>
+                        <input type="text" id="alunos-busca" name="busca" placeholder="Ex: Lucas">
+                    </div>
+                    <div class="field">
+                        <label for="alunos-escolaridade">Escolaridade</label>
+                        <select id="alunos-escolaridade" name="escolaridade">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="alunos-ordenar">Ordenar por</label>
+                        <select id="alunos-ordenar" name="ordenar_por">
+                            <option value="nome">Nome</option>
+                            <option value="idade">Idade</option>
+                            <option value="girassois">Girassóis acumulados</option>
+                            <option value="media_notas">Média das notas</option>
+                            <option value="atividades">Atividades frequentadas</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="alunos-ordem">Ordem</label>
+                        <select id="alunos-ordem" name="ordem">
+                            <option value="asc">Crescente</option>
+                            <option value="desc">Decrescente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="actions-row">
+                    <button type="submit" class="btn btn-primary">Filtrar</button>
+                    <button type="button" id="reset-alunos" class="btn btn-secondary">Limpar filtros</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="results-header">
+                <h2>Alunos cadastrados</h2>
+                <span id="count-alunos" class="results-count">0 alunos</span>
+            </div>
+            <div id="lista-alunos"></div>
+        </div>
+    </main>
+</body>
+</html>

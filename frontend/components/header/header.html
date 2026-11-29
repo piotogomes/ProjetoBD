@@ -25,6 +25,13 @@
             </a>
 
             {% if session.get("perfil") == "COORDENADOR" %}
+                <a href="{{ url_for('alunos') }}"
+                   class="nav-link {% if active_page == 'alunos' %}active{% endif %}">
+                    Alunos
+                </a>
+            {% endif %}
+
+            {% if session.get("perfil") == "COORDENADOR" %}
                 <a href="{{ url_for('funcionarios') }}"
                    class="nav-link {% if active_page == 'funcionarios' %}active{% endif %}">
                     Funcionários

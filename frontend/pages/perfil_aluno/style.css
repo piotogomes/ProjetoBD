@@ -1,0 +1,145 @@
+/* Perfil do aluno */
+.back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--primary-strong);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.perfil-hero {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    border-top: 6px solid #eab308;
+}
+
+.avatar-lg {
+    width: 96px;
+    height: 96px;
+    font-size: 2rem;
+    border-width: 3px;
+}
+
+.perfil-hero-info h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.perfil-sub {
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.perfil-dados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+}
+
+.perfil-dados dt {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.perfil-dados dd {
+    font-size: 0.92rem;
+}
+
+.perfil-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 20px;
+}
+
+.perfil-grid .card {
+    margin-bottom: 20px;
+}
+
+.espaco-topo {
+    margin-top: 22px;
+}
+
+.resp-list {
+    display: grid;
+    gap: 12px;
+}
+
+.resp-card {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.mini-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+
+.contatos {
+    margin: 4px 0 0 18px;
+    font-size: 0.88rem;
+}
+
+/* Barras de girassóis por atividade */
+.bars {
+    display: grid;
+    gap: 10px;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 70px;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+}
+
+.bar-track {
+    height: 14px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #facc15, #ca8a04);
+    border-radius: 999px;
+}
+
+.bar-value {
+    font-weight: 700;
+    text-align: right;
+}
+
+@media (max-width: 860px) {
+    .perfil-grid {
+        grid-template-columns: 1fr;
+    }
+    .perfil-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .bar-row {
+        grid-template-columns: 1fr 70px;
+    }
+    .bar-label {
+        grid-column: 1 / -1;
+    }
+}
