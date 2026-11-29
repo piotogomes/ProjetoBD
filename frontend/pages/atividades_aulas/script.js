@@ -33,9 +33,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     render: (v) => formatInt(v),
                 },
                 {
-                    key: "qtd_materiais",
-                    label: "Qtd. Materiais",
-                    render: (v) => formatInt(v),
+                    key: "lista_materiais",
+                    label: "Materiais",
+                    render: (v) => renderTagList(v, ["Nenhum"], "badge-gold"),
                 },
                 {
                     key: "media_notas_recreadores",
