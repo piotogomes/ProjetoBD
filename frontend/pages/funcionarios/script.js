@@ -72,6 +72,45 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
         }),
 
+        coordenadores: setupDomainController({
+            formId: "form-coordenadores",
+            endpoint: "/api/consultas/coordenadores",
+            tableContainerId: "table-coordenadores",
+            countBadgeId: "count-coordenadores",
+            presetsSelector: ".preset-coordenadores",
+            resetBtnId: "reset-coordenadores",
+            getParams: (form) => ({
+                coordenador: form.elements.coordenador.value,
+                ultimos_meses: normalizeUltimosMeses(form.elements.ultimos_meses.value),
+                ordenar_por: form.elements.ordenar_por.value,
+                ordem: form.elements.ordem.value,
+                limite: form.elements.limite.value,
+            }),
+            columns: [
+                { key: "nome_coordenador", label: "Coordenador" },
+                {
+                    key: "media_notas_professores",
+                    label: "Média (Professores)",
+                    render: formatGradeBadge,
+                },
+                {
+                    key: "media_notas_recreadores",
+                    label: "Média (Recreadores)",
+                    render: formatGradeBadge,
+                },
+                {
+                    key: "total_avaliacoes",
+                    label: "Total de Avaliações",
+                    render: (v) => formatInt(v),
+                },
+                {
+                    key: "qtd_contatos",
+                    label: "Contatos com Responsáveis",
+                    render: (v) => `<span class="badge badge-gold">${formatInt(v)}</span>`,
+                },
+            ],
+        }),
+
         carga: setupDomainController({
             formId: "form-carga",
             endpoint: "/api/consultas/carga-trabalho",
@@ -80,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
             presetsSelector: ".preset-carga",
             resetBtnId: "reset-carga",
             getParams: (form) => ({
-                ultimos_meses: form.elements.ultimos_meses.value,
+                ultimos_meses: normalizeUltimosMeses(form.elements.ultimos_meses.value),
                 perfil: form.elements.perfil.value,
                 ordenar_por: form.elements.ordenar_por.value,
                 ordem: form.elements.ordem.value,
@@ -99,14 +138,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     render: (v) => formatInt(v),
                 },
                 {
-                    key: "qtd_contatos",
-                    label: "Contatos",
-                    render: (v) => formatInt(v),
-                },
-                {
-                    key: "qtd_disponibilidades",
+                    key: "disponibilidades",
                     label: "Disponibilidades",
-                    render: (v) => `<span class="badge badge-blue">${formatInt(v)}</span>`,
+                    render: (v) => renderTagList(v, ["Nenhuma"], "badge-blue"),
                 },
             ],
         }),

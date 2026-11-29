@@ -33,15 +33,18 @@ document.addEventListener("DOMContentLoaded", () => {
             presetsSelector: ".preset-individual",
             resetBtnId: "reset-individual",
             onDataLoaded: (rows) => renderSummary("summary-individual", rows),
-            getParams: (form) => ({
-                aluno: form.elements.aluno.value,
-                ultimos_meses: form.elements.ultimos_meses.value,
-                data_inicio: form.elements.data_inicio.value,
-                data_fim: form.elements.data_fim.value,
-                ordenar_por: form.elements.ordenar_por.value,
-                ordem: form.elements.ordem.value,
-                limite: form.elements.limite.value,
-            }),
+            getParams: (form) => {
+                const ultimosMeses = normalizeUltimosMeses(form.elements.ultimos_meses.value);
+                return {
+                    aluno: form.elements.aluno.value,
+                    ultimos_meses: ultimosMeses,
+                    data_inicio: ultimosMeses ? "" : form.elements.data_inicio.value,
+                    data_fim: ultimosMeses ? "" : form.elements.data_fim.value,
+                    ordenar_por: form.elements.ordenar_por.value,
+                    ordem: form.elements.ordem.value,
+                    limite: form.elements.limite.value,
+                };
+            },
             columns: [
                 { key: "nome_aluno", label: "Aluno" },
                 { key: "nome_atividade", label: "Atividade" },
@@ -66,14 +69,17 @@ document.addEventListener("DOMContentLoaded", () => {
             presetsSelector: ".preset-distribuicao",
             resetBtnId: "reset-distribuicao",
             onDataLoaded: (rows) => renderSummary("summary-distribuicao", rows),
-            getParams: (form) => ({
-                ultimos_meses: form.elements.ultimos_meses.value,
-                data_inicio: form.elements.data_inicio.value,
-                data_fim: form.elements.data_fim.value,
-                ordenar_por: form.elements.ordenar_por.value,
-                ordem: form.elements.ordem.value,
-                limite: form.elements.limite.value,
-            }),
+            getParams: (form) => {
+                const ultimosMeses = normalizeUltimosMeses(form.elements.ultimos_meses.value);
+                return {
+                    ultimos_meses: ultimosMeses,
+                    data_inicio: ultimosMeses ? "" : form.elements.data_inicio.value,
+                    data_fim: ultimosMeses ? "" : form.elements.data_fim.value,
+                    ordenar_por: form.elements.ordenar_por.value,
+                    ordem: form.elements.ordem.value,
+                    limite: form.elements.limite.value,
+                };
+            },
             columns: [
                 { key: "nome_atividade", label: "Atividade" },
                 { key: "escolaridade", label: "Escolaridade" },

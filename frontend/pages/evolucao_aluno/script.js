@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     form.elements.top_atividades.value = "3";
                 }
                 return {
-                    ultimos_meses: form.elements.ultimos_meses.value,
+                    ultimos_meses: normalizeUltimosMeses(form.elements.ultimos_meses.value),
                     tipo_impacto: tipoImpacto,
                     top_atividades: topAtividades,
                     ordenar_por: form.elements.ordenar_por.value,
@@ -130,18 +130,18 @@ document.addEventListener("DOMContentLoaded", async () => {
                 { key: "nome_aluno", label: "Aluno" },
                 {
                     key: "qtd_contatos",
-                    label: "Contatos com Responsáveis",
+                    label: "Qtd. de Contatos",
                     render: (v) => formatInt(v),
                 },
                 {
-                    key: "qtd_necessidades",
+                    key: "lista_motivos",
+                    label: "Motivos dos Contatos",
+                    render: (v) => renderTagList(v, ["Nenhum"], "badge-gold"),
+                },
+                {
+                    key: "lista_necessidades",
                     label: "Necessidades Especiais",
-                    render: (v) => {
-                        const n = Number(v || 0);
-                        return n > 0
-                            ? `<span class="badge badge-blue">${formatInt(n)}</span>`
-                            : "0";
-                    },
+                    render: (v) => renderTagList(v, ["Nenhuma"], "badge-blue"),
                 },
             ],
         }),

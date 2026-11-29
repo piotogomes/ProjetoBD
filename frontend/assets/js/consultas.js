@@ -49,6 +49,69 @@ function formatTime(value) {
     return escapeHtml(String(value).slice(0, 5));
 }
 
+function renderTagList(value, emptyValues = ["Nenhum", "Nenhuma"], badgeClass = "badge-blue") {
+    if (value === null || value === undefined || String(value).trim() === "") {
+        return '<span class="text-muted">—</span>';
+    }
+    const str = String(value).trim();
+    if (emptyValues.includes(str)) {
+        return `<span class="text-muted">${escapeHtml(str)}</span>`;
+    }
+    const items = str.split(",").map((s) => s.trim()).filter(Boolean);
+    if (items.length === 0) {
+        return `<span class="text-muted">${escapeHtml(str)}</span>`;
+    }
+    const badges = items
+        .map((item) => `<span class="badge ${badgeClass}">${escapeHtml(item)}</span>`)
+        .join("");
+    return `<div class="tag-list">${badges}</div>`;
+}
+
+function normalizeUltimosMeses(value) {
+    if (value === null || value === undefined || String(value).trim() === "") {
+        return "";
+    }
+    const parsed = Number.parseInt(String(value).trim(), 10);
+    if (!Number.isFinite(parsed) || parsed < 1) {
+        return "";
+    }
+    return String(parsed);
+}
+
+function setupPeriodFilterConsistency(form) {
+    if (!form) return;
+    const ultimosMesesInput = form.elements.ultimos_meses;
+    const dataInicioInput = form.elements.data_inicio;
+    const dataFimInput = form.elements.data_fim;
+
+    if (!ultimosMesesInput) return;
+
+    ultimosMesesInput.addEventListener("change", () => {
+        const normalized = normalizeUltimosMeses(ultimosMesesInput.value);
+        ultimosMesesInput.value = normalized;
+        if (normalized) {
+            if (dataInicioInput) dataInicioInput.value = "";
+            if (dataFimInput) dataFimInput.value = "";
+        }
+    });
+
+    ultimosMesesInput.addEventListener("input", () => {
+        if (normalizeUltimosMeses(ultimosMesesInput.value)) {
+            if (dataInicioInput) dataInicioInput.value = "";
+            if (dataFimInput) dataFimInput.value = "";
+        }
+    });
+
+    [dataInicioInput, dataFimInput].forEach((dateInput) => {
+        if (!dateInput) return;
+        dateInput.addEventListener("change", () => {
+            if (dateInput.value) {
+                ultimosMesesInput.value = "";
+            }
+        });
+    });
+}
+
 function buildQueryString(params) {
     const search = new URLSearchParams();
     Object.entries(params).forEach(([key, val]) => {
@@ -148,6 +211,8 @@ function setupDomainController({
     const tableContainer = document.getElementById(tableContainerId);
     const countBadge = document.getElementById(countBadgeId);
     let loadedOnce = false;
+
+    setupPeriodFilterConsistency(form);
 
     async function run() {
         tableContainer.innerHTML = '<div class="state-box">Carregando consulta...</div>';

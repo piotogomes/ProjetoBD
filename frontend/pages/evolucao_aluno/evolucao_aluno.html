@@ -74,7 +74,15 @@
                     <div class="filters-grid">
                         <div class="field">
                             <label for="eng-ultimos-meses">Últimos meses</label>
-                            <input type="number" id="eng-ultimos-meses" name="ultimos_meses" min="1" placeholder="Ex: 6">
+                            <input type="number" id="eng-ultimos-meses" name="ultimos_meses" min="1" step="1" list="opcoes-ultimos-meses" placeholder="Todo o período (ex: 6)">
+                            <datalist id="opcoes-ultimos-meses">
+                                <option value="1" label="Último mês"></option>
+                                <option value="3" label="Últimos 3 meses"></option>
+                                <option value="6" label="Últimos 6 meses"></option>
+                                <option value="12" label="Últimos 12 meses"></option>
+                                <option value="24" label="Últimos 24 meses"></option>
+                            </datalist>
+                            <span class="field-hint">Filtra participações realizadas nos últimos X meses.</span>
                         </div>
                         <div class="field">
                             <label for="eng-tipo-impacto">Impacto da atividade</label>
@@ -222,7 +230,7 @@
                     <h2>Necessidades Especiais e Contatos</h2>
                 </div>
                 <p class="card-description">
-                    Visualize os alunos com mais contatos registrados com responsáveis e maiores quantidades de cuidados especiais.
+                    Visualize os alunos com contatos registrados com responsáveis, os motivos dos contatos e suas necessidades especiais.
                 </p>
 
                 <div class="presets-box">

@@ -7,15 +7,18 @@ document.addEventListener("DOMContentLoaded", () => {
             countBadgeId: "count-atividades",
             presetsSelector: ".preset-atividades",
             resetBtnId: "reset-atividades",
-            getParams: (form) => ({
-                ultimos_meses: form.elements.ultimos_meses.value,
-                local_atividade: form.elements.local_atividade.value,
-                data_inicio: form.elements.data_inicio.value,
-                data_fim: form.elements.data_fim.value,
-                ordenar_por: form.elements.ordenar_por.value,
-                ordem: form.elements.ordem.value,
-                limite: form.elements.limite.value,
-            }),
+            getParams: (form) => {
+                const ultimosMeses = normalizeUltimosMeses(form.elements.ultimos_meses.value);
+                return {
+                    ultimos_meses: ultimosMeses,
+                    local_atividade: form.elements.local_atividade.value,
+                    data_inicio: ultimosMeses ? "" : form.elements.data_inicio.value,
+                    data_fim: ultimosMeses ? "" : form.elements.data_fim.value,
+                    ordenar_por: form.elements.ordenar_por.value,
+                    ordem: form.elements.ordem.value,
+                    limite: form.elements.limite.value,
+                };
+            },
             columns: [
                 { key: "nome_atividade", label: "Atividade" },
                 { key: "local_atividade", label: "Local" },
